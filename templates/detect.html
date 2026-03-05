@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mx-auto p-6 max-w-4xl">
+    
+    <!-- Input Section -->
+    <div class="bg-white rounded-2xl shadow-xl overflow-hidden mb-8">
+        <div class="bg-slate-900 p-6 text-white text-center">
+            <h2 class="text-2xl font-bold">URL Scanner</h2>
+            <p class="text-slate-400 text-sm">Paste a URL below to analyze it using Machine Learning</p>
+        </div>
+        
+        <div class="p-8">
+            <form action="/detect" method="POST">
+                <div class="relative">
+                    <input type="text" name="url" placeholder="https://example.com" required 
+                           class="w-full pl-4 pr-4 py-4 border-2 border-slate-200 rounded-xl text-lg focus:border-blue-500 outline-none transition">
+                </div>
+                <button type="submit" class="w-full mt-6 py-4 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-bold text-lg shadow-lg transition">
+                    Analyze URL
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Results Section (Only shows if result exists) -->
+    {% if result %}
+    <div class="bg-white rounded-2xl shadow-xl overflow-hidden border-t-8 {{ 'border-red-500' if result.is_phishing else 'border-green-500' }}">
+        <div class="p-8 text-center border-b border-slate-100">
+            {% if result.is_phishing %}
+                <div class="h-24 w-24 bg-red-100 rounded-full flex items-center justify-center mb-4 mx-auto">
+                    <i data-lucide="alert-triangle" class="h-12 w-12 text-red-600"></i>
+                </div>
+                <h2 class="text-3xl font-bold text-red-600 mb-2">PHISHING DETECTED</h2>
+                <p class="text-slate-600">This website shows strong signs of malicious activity.</p>
+            {% else %}
+                <div class="h-24 w-24 bg-green-100 rounded-full flex items-center justify-center mb-4 mx-auto">
+                    <i data-lucide="check-circle" class="h-12 w-12 text-green-600"></i>
+                </div>
+                <h2 class="text-3xl font-bold text-green-600 mb-2">LEGITIMATE WEBSITE</h2>
+                <p class="text-slate-600">This website appears safe based on our analysis.</p>
+            {% endif %}
+            
+            <div class="mt-6 inline-block bg-slate-100 px-6 py-2 rounded-full font-mono text-slate-700 font-bold">
+                Confidence: {{ result.confidence }}%
+            </div>
+        </div>
+
+        <!-- WHOIS Info -->
+        {% if whois %}
+        <div class="p-8 bg-slate-50">
+            <h3 class="text-lg font-bold text-slate-800 mb-4 flex items-center">
+                <i data-lucide="file-text" class="mr-2 text-blue-500"></i> Domain WHOIS Information
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="bg-white p-4 rounded-lg border border-slate-200 shadow-sm">
+                    <span class="text-xs text-slate-400 uppercase font-bold">Registrar</span>
+                    <p class="text-slate-800 font-medium">{{ whois.registrar }}</p>
+                </div>
+                <div class="bg-white p-4 rounded-lg border border-slate-200 shadow-sm">
+                    <span class="text-xs text-slate-400 uppercase font-bold">Created On</span>
+                    <p class="text-slate-800 font-medium">{{ whois.creation_date }}</p>
+                </div>
+                <div class="bg-white p-4 rounded-lg border border-slate-200 shadow-sm">
+                    <span class="text-xs text-slate-400 uppercase font-bold">Country</span>
+                    <p class="text-slate-800 font-medium">{{ whois.country }}</p>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+    {% endif %}
+
+</div>
+{% endblock %}

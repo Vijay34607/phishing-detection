@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mx-auto p-6">
+    <h2 class="text-3xl font-bold text-slate-800 mb-6">Welcome back, {{ user }}</h2>
+    
+    <!-- Stats Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <!-- Card 1 -->
+        <div class="bg-white p-6 rounded-xl shadow-md border-l-4 border-blue-500">
+            <div class="flex justify-between items-center">
+                <div>
+                    <p class="text-slate-500 text-sm uppercase font-bold">System Status</p>
+                    <p class="text-xl font-bold text-slate-800">Active</p>
+                </div>
+                <i data-lucide="activity" class="text-blue-200 h-10 w-10"></i>
+            </div>
+        </div>
+        <!-- Card 2 -->
+        <div class="bg-white p-6 rounded-xl shadow-md border-l-4 border-green-500">
+            <div class="flex justify-between items-center">
+                <div>
+                    <p class="text-slate-500 text-sm uppercase font-bold">Model</p>
+                    <p class="text-xl font-bold text-slate-800">Random Forest</p>
+                </div>
+                <i data-lucide="check-circle" class="text-green-200 h-10 w-10"></i>
+            </div>
+        </div>
+        <!-- Card 3 -->
+        <div class="bg-white p-6 rounded-xl shadow-md border-l-4 border-red-500">
+            <div class="flex justify-between items-center">
+                <div>
+                    <p class="text-slate-500 text-sm uppercase font-bold">Reports</p>
+                    <p class="text-xl font-bold text-slate-800">0 Pending</p>
+                </div>
+                <i data-lucide="alert-triangle" class="text-red-200 h-10 w-10"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Call to Action -->
+    <div class="bg-blue-50 p-8 rounded-xl border border-blue-100 flex flex-col items-center justify-center text-center">
+        <h3 class="text-xl font-bold text-slate-800 mb-2">Ready to check a website?</h3>
+        <p class="text-slate-600 mb-4">Our model is ready to analyze URLs for potential threats.</p>
+        <a href="{{ url_for('detect') }}" class="bg-blue-600 text-white px-6 py-3 rounded-lg font-bold hover:bg-blue-700 shadow-lg flex items-center">
+            <i data-lucide="search" class="mr-2"></i>
+            Go to Scanner
+        </a>
+    </div>
+</div>
+{% endblock %}

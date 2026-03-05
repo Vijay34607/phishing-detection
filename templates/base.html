@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phishing Detection System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+
+    <nav class="bg-slate-900 text-white p-4 shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="{{ url_for('home') }}" class="flex items-center space-x-2">
+                <i data-lucide="shield" class="h-8 w-8 text-blue-400"></i>
+                <span class="text-xl font-bold tracking-wider">PhishGuard AI</span>
+            </a>
+            
+            <div class="flex space-x-6 items-center">
+                {% if session.get('user_id') %}
+                    <a href="{{ url_for('dashboard') }}" class="hover:text-blue-400">Dashboard</a>
+                    <a href="{{ url_for('detect') }}" class="hover:text-blue-400">Scanner</a>
+                    
+                    <a href="{{ url_for('news') }}" class="hover:text-blue-400">News</a>
+                    
+                    <a href="{{ url_for('complaint') }}" class="hover:text-blue-400">Report</a>
+                    
+                    <div class="flex items-center space-x-2 bg-slate-800 px-3 py-1 rounded-full border border-slate-700">
+                        <i data-lucide="user" class="h-4 w-4"></i>
+                        <span class="text-sm">{{ session.get('username') }}</span>
+                    </div>
+                    
+                    <a href="{{ url_for('logout') }}" class="text-red-400 text-sm hover:underline">Logout</a> 
+                    
+                {% else %}
+                    <a href="{{ url_for('login') }}" class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-md font-medium transition">Login</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow">
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            <div class="container mx-auto mt-4 px-6">
+              {% for message in messages %}
+                <div class="bg-blue-100 border-l-4 border-blue-500 text-blue-700 p-4 mb-4" role="alert">
+                  <p>{{ message }}</p>
+                </div>
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 py-6 text-center text-sm">
+        <p>&copy; 2026 Phishing Detection Project. All rights reserved.</p>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

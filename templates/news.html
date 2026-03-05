@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mx-auto p-6 max-w-4xl">
+    
+    <h2 style="font-size: 2.5rem; font-weight: 800; background: linear-gradient(to right, #1e3a8a, #3b82f6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 2rem;">
+        Cybersecurity Awareness Feed
+    </h2>
+
+    <div class="space-y-6">
+        {% for item in news %}
+        <div style="background: white; border-radius: 15px; padding: 25px; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); border-left: 6px solid #3b82f6; transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+            
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px;">
+                <div>
+                    <span style="background-color: #dbeafe; color: #1e40af; padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;">
+                        {{ item.type }}
+                    </span>
+                    <h3 style="font-size: 1.5rem; font-weight: 700; color: #1f2937; margin-top: 10px;">
+                        {{ item.title }}
+                    </h3>
+                </div>
+                <span style="font-family: monospace; color: #6b7280; font-size: 0.9rem; background: #f3f4f6; padding: 5px 10px; border-radius: 5px;">
+                    {{ item.date }}
+                </span>
+            </div>
+
+            <p style="color: #4b5563; line-height: 1.6; font-size: 1.1rem;">
+                {{ item.summary }}
+            </p>
+            
+            <div style="margin-top: 20px; border-top: 1px solid #e5e7eb; padding-top: 15px;">
+                <a href="{{ item.link }}" target="_blank" style="color: #2563eb; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center;">
+                    Read Full Story &rarr;
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div style="text-align: center; margin-top: 3rem; color: #9ca3af; font-style: italic;">
+        Stay safe. Stay alert.
+    </div>
+
+</div>
+{% endblock %}
